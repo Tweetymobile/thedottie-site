@@ -27,7 +27,7 @@ button { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--m-accent); outline-offset: 3px; border-radius: 6px; }
 .day :focus-visible { outline-color: var(--accent-deep); }
-.skip { position: absolute; left: 16px; top: -60px; background: var(--m-accent); color: #2A1E2E; padding: 10px 14px; border-radius: 999px; z-index: 10; text-decoration: none; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--m-accent); color: #2A1E2E; padding: 10px 14px; border-radius: 999px; z-index: 40; text-decoration: none; } /* above the sticky nav (30), or the nav hides it */
 .skip:focus { top: 16px; }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 400; font-variation-settings: var(--wonk); letter-spacing: -0.012em; line-height: 1.02; margin: 0; }

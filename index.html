@@ -46,6 +46,7 @@
     </ul>
   </nav>
 
+  <main>
   <!-- 1 · the night -->
   <header class="hero night" id="top">
     <div class="hero__ring" role="img" aria-label="Dottie's ring on cycle day 15, in the follicular phase">
@@ -197,10 +198,10 @@
       <h2 id="yours-title">Pick your vibe.</h2>
       <p class="section-lede">You can change this anytime in Settings. Four palettes, and light or dark with your device. Themes change color only, never layout. This page follows your pick.</p>
       <div class="vibes" role="group" aria-label="Theme">
-        <button type="button" class="vibe" data-theme="clay" aria-pressed="true"><span class="vibe__face"><span class="vibe__ring mini-ring" data-size="tiny" data-p="0.26" data-band="0.99,0.16"></span><span class="vibe__word">Day 8</span></span><span class="vibe__name">Clay</span></button>
-        <button type="button" class="vibe" data-theme="lagoon" aria-pressed="false"><span class="vibe__face"><span class="vibe__ring mini-ring" data-size="tiny" data-p="0.26" data-band="0.99,0.16"></span><span class="vibe__word">Day 8</span></span><span class="vibe__name">Lagoon</span></button>
-        <button type="button" class="vibe" data-theme="orchid" aria-pressed="false"><span class="vibe__face"><span class="vibe__ring mini-ring" data-size="tiny" data-p="0.26" data-band="0.99,0.16"></span><span class="vibe__word">Day 8</span></span><span class="vibe__name">Orchid</span></button>
-        <button type="button" class="vibe" data-theme="midnight" aria-pressed="false"><span class="vibe__face"><span class="vibe__ring mini-ring" data-size="tiny" data-p="0.26" data-band="0.99,0.16"></span><span class="vibe__word">Day 8</span></span><span class="vibe__name">Midnight</span></button>
+        <button type="button" class="vibe" data-theme="clay" aria-pressed="true"><span class="vibe__face" aria-hidden="true"><span class="vibe__ring mini-ring" data-size="tiny" data-p="0.26" data-band="0.99,0.16"></span><span class="vibe__word">Day 8</span></span><span class="vibe__name">Clay</span></button>
+        <button type="button" class="vibe" data-theme="lagoon" aria-pressed="false"><span class="vibe__face" aria-hidden="true"><span class="vibe__ring mini-ring" data-size="tiny" data-p="0.26" data-band="0.99,0.16"></span><span class="vibe__word">Day 8</span></span><span class="vibe__name">Lagoon</span></button>
+        <button type="button" class="vibe" data-theme="orchid" aria-pressed="false"><span class="vibe__face" aria-hidden="true"><span class="vibe__ring mini-ring" data-size="tiny" data-p="0.26" data-band="0.99,0.16"></span><span class="vibe__word">Day 8</span></span><span class="vibe__name">Orchid</span></button>
+        <button type="button" class="vibe" data-theme="midnight" aria-pressed="false"><span class="vibe__face" aria-hidden="true"><span class="vibe__ring mini-ring" data-size="tiny" data-p="0.26" data-band="0.99,0.16"></span><span class="vibe__word">Day 8</span></span><span class="vibe__name">Midnight</span></button>
       </div>
       <div class="seg seg--page" role="group" aria-label="Appearance">
         <button type="button" class="chip" data-scheme="auto" aria-pressed="true">Automatic</button>
@@ -522,7 +523,7 @@
           </ul>
         </article>
         <article class="tier tier--plus">
-          <h3>Plus <span class="plus-tag">Plus</span></h3>
+          <h3>Plus <span class="plus-tag" aria-hidden="true">Plus</span></h3>
           <ul class="tier__list">
             <li>A note on Today, and a reminder the day before, when a symptom is likely to start</li>
             <li>Symptom patterns: when each one usually starts, with its days marked on the calendar</li>
@@ -623,6 +624,8 @@
       <p class="download__links"><a href="privacy/">Privacy policy</a> · <a href="support/">Support</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Apple's standard EULA</a></p>
     </div>
   </section>
+
+  </main>
 
   <footer class="foot night">
     <p class="foot__word">Dottie</p>
