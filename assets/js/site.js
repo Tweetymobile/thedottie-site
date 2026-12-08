@@ -24,17 +24,49 @@
   document.querySelectorAll('.js-note').forEach(function (el) { el.textContent = note; });
   document.querySelectorAll('.js-today').forEach(function (el) { el.textContent = window.todayLabel(today); });
 
-  // ---- the hero ring and the stage ring: Today's ring on the demo's cycle day 15 ----
-  var RING = window.DottieRing, P = window.DottiePhone;
+  // ---- the hero ring and the stage ring: Today's ring on the made-up record's cycle day 15 ----
+  var RING = window.DottieRing;
   var ringNow = D ? { prog: 15 / D.avgExact, band: [D.avgCycle / D.avgExact, D.periodLen / D.avgExact] } : null;
   var heroRing = document.getElementById('hero-ring');
   if (heroRing && RING && ringNow) RING.draw(heroRing, { prog: ringNow.prog, band: ringNow.band, gather: true });
   var stageRing = document.getElementById('stage-ring');
   if (stageRing && RING && ringNow) RING.draw(stageRing, ringNow);
 
+  // ---- the calendar's day rules, ported from the app: the phase a day is in, and the window her period may start in ----
+  var DAY = 86400000;
+  function days(a, b) { return Math.round((b - a) / DAY); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  // Bull's luteal length by cycle length, and the ovulation cycle day (the app's src/predictions.ts)
+  var BULL = [[18.4, 8.0], [23.4, 11.0], [27.6, 12.4], [32.4, 12.9], [39.8, 12.9]];
+  function lutealDays(len) {
+    if (len <= BULL[0][0]) return BULL[0][1];
+    for (var i = 1; i < BULL.length; i++) if (len <= BULL[i][0]) return BULL[i - 1][1] + (BULL[i][1] - BULL[i - 1][1]) * (len - BULL[i - 1][0]) / (BULL[i][0] - BULL[i - 1][0]);
+    return BULL[BULL.length - 1][1];
+  }
+  function phaseAt(day, len, periodLen) {
+    var ov = Math.round(len - lutealDays(len));
+    if (day <= periodLen) return 'menstrual';
+    if (Math.abs(day - ov) <= 1) return 'ovulatory';
+    return day > ov ? 'luteal' : 'follicular';
+  }
+  function dayInfo(d) {
+    var o = { phase: null, dash: false }, i;
+    for (i = 0; i < D.starts.length; i++) { var n = days(D.starts[i], d); if (n >= 0 && n < D.periodLengths[i]) return o; } // a logged period day
+    // every start the calendar phases from: the logged ones, then the projected ones
+    var next = addDays(D.starts[D.starts.length - 1], D.avgCycle), s = D.starts.slice();
+    for (i = 0; i < 4; i++) s.push(addDays(next, i * D.avgCycle));
+    for (i = s.length - 2; i >= 0; i--) {
+      if (d < s[i]) continue;
+      o.phase = phaseAt(days(s[i], d) + 1, days(s[i], s[i + 1]), i < D.periodLengths.length ? D.periodLengths[i] : D.periodLen);
+      break;
+    }
+    o.dash = days(D.today, d) > 0 && d >= addDays(next, -D.windowDays) && d <= addDays(next, D.windowDays);
+    return o;
+  }
+
   // ---- the calendar and the chart, for the stage and for each step on small screens ----
   function calendarSvg() {
-    // November 2026, drawn by the demo's own day rules (phone.js), in the app's Midnight colours
+    // November 2026, drawn by the day rules above, in the app's Midnight colours
     var y = 2026, m = 10, first = new Date(y, m, 1).getDay(), n = 30;
     var cell = 600 / 7, parts = [];
     parts.push('<text class="cal-head" x="16" y="52">November 2026</text>');
@@ -42,7 +74,7 @@
     for (var i = 1; i <= n; i++) {
       var col = (first + i - 1) % 7, row = Math.floor((first + i - 1) / 7);
       var cx = cell * col + cell / 2, cy = 125 + row * 76;
-      var o = P.dayInfo(new Date(y, m, i)), cls = 'cal-day' + (o.phase ? ' ' + o.phase : '') + (o.dash ? ' dash' : '');
+      var o = dayInfo(new Date(y, m, i)), cls = 'cal-day' + (o.phase ? ' ' + o.phase : '') + (o.dash ? ' dash' : '');
       parts.push('<circle class="' + cls + '" cx="' + cx.toFixed(1) + '" cy="' + cy + '" r="32"/>');
       parts.push('<text class="cal-num' + (o.phase ? ' ' + o.phase : '') + '" x="' + cx.toFixed(1) + '" y="' + (cy + 5) + '">' + i + '</text>');
     }
@@ -62,7 +94,7 @@
     [0, 2, 3, 5].forEach(function (i) { parts.push('<text class="ch-label" x="' + x(i).toFixed(1) + '" y="566">' + MON[D.starts[i].getMonth()] + ' ' + D.starts[i].getDate() + '</text>'); });
     return '<svg viewBox="0 0 600 600" aria-hidden="true">' + parts.join('') + '</svg>';
   }
-  if (D && P) {
+  if (D) {
     ['stage-calendar', 'step-calendar'].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = calendarSvg(); });
     ['stage-chart', 'step-chart'].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = chartSvg(); });
   }
@@ -120,26 +152,23 @@
     g.innerHTML = '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" class="t"/>' + inner + '</svg>';
   });
 
-  // ---- the phone ---------------------------------------------------------------
-  var phoneStage = document.getElementById('phone-stage'), phone = document.getElementById('phone');
-  function fit() {
-    if (!phoneStage || !phone) return;
-    var s = Math.min(1, phoneStage.clientWidth / 430);
-    phoneStage.style.setProperty('--scale', String(s));
+  // ---- a look at the app: on small screens the screenshots are a row that scrolls sideways.
+  // While it scrolls, the row can take keyboard focus, so the arrow keys move it.
+  var shotsRow = document.getElementById('shots-row');
+  function shotsFocus() {
+    if (!shotsRow) return;
+    if (shotsRow.scrollWidth > shotsRow.clientWidth + 1) shotsRow.setAttribute('tabindex', '0'); else shotsRow.removeAttribute('tabindex');
   }
-  fit(); window.addEventListener('resize', fit);
-  var reset = document.getElementById('reset');
-  if (reset) reset.addEventListener('click', function () { if (window.DottiePhone) window.DottiePhone.reset(); });
+  shotsFocus(); window.addEventListener('resize', shotsFocus);
 
-  // ---- make it yours: the theme and appearance pick (page + phone, nothing stored) ----
+  // ---- make it yours: the theme and appearance pick (the page follows it, nothing stored) ----
   var html = document.documentElement;
-  var themeButtons = document.querySelectorAll('.vibe[data-theme], .theme-dot[data-theme]');
+  var themeButtons = document.querySelectorAll('.vibe[data-theme]');
   themeButtons.forEach(function (b) {
     b.addEventListener('click', function () {
       var name = b.getAttribute('data-theme');
       if (name === 'clay') html.removeAttribute('data-theme'); else html.setAttribute('data-theme', name);
       themeButtons.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-theme') === name)); });
-      if (window.DottiePhone) window.DottiePhone.rerender();
     });
   });
   document.querySelectorAll('.chip[data-scheme]').forEach(function (b) {

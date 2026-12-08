@@ -30,13 +30,13 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dottie","operatingSystem":"iOS 17 or later","applicationCategory":"HealthApplication","description":"A cycle tracker for iPhone with no account and no cloud. Nothing you log leaves your device unless you send it yourself.","url":"https://thedottie.app/"}</script>
 </head>
 <body>
-  <a class="skip" href="#explore">Skip to the demo</a>
+  <a class="skip" href="#screens">Skip to the screenshots</a>
 
   <nav class="nav" aria-label="Sections of this page">
     <a class="nav__brand" href="#top">Dottie</a>
     <ul class="nav__list">
       <li class="nav__more"><a href="#cycle">How it works</a></li>
-      <li><a href="#explore">Try it</a></li>
+      <li><a href="#screens">See it</a></li>
       <li><a href="#stages"><span class="nav__long">Every stage</span><span class="nav__short">Stages</span></a></li>
       <li class="nav__more"><a href="#parents">For parents</a></li>
       <li class="nav__more"><a href="#safety">Safety</a></li>
@@ -150,28 +150,44 @@
     </div>
   </section>
 
-  <!-- 4 · the dawn: explore the app -->
-  <section class="explore dawn" id="explore" aria-labelledby="explore-title">
-    <div class="explore__inner">
-      <div class="explore__copy">
-        <h2 id="explore-title">Tap around. It's a working recreation, with made-up data.</h2>
-        <p>Move between Today, Calendar and Insights. Open the log, pick a symptom and press Done, then find it on Today and marked on the calendar. Log Light flow or heavier and watch the ring, the headline and the calendar agree. Nothing you tap is stored anywhere.</p>
-        <p class="explore__hint" id="hint" aria-live="polite">Try: Log how you feel, then Symptoms, then Cramps.</p>
-        <p><button class="link" type="button" id="reset">Start over</button></p>
-      </div>
-      <div class="explore__phone">
-        <div class="phone-stage" id="phone-stage">
-          <div class="phone" id="phone" role="region" aria-label="A demo of the Dottie app">
-            <div class="phone__screen"><div class="screen" id="screen"></div></div>
-          </div>
-        </div>
-        <div class="theme-dots" role="group" aria-label="Theme for this page and the demo">
-          <button type="button" class="theme-dot" data-theme="clay" aria-pressed="true"><i></i>Clay</button>
-          <button type="button" class="theme-dot" data-theme="lagoon" aria-pressed="false"><i></i>Lagoon</button>
-          <button type="button" class="theme-dot" data-theme="orchid" aria-pressed="false"><i></i>Orchid</button>
-          <button type="button" class="theme-dot" data-theme="midnight" aria-pressed="false"><i></i>Midnight</button>
-        </div>
-      </div>
+  <!-- 4 · the dawn: a look at the app (the App Store screenshots) -->
+  <section class="shots dawn" id="screens" aria-labelledby="screens-title">
+    <div class="shots__inner">
+      <h2 id="screens-title">A look at the app.</h2>
+      <ul class="shots__row" id="shots-row" role="list" aria-label="Screenshots of Dottie">
+        <li class="shot"><picture>
+          <source type="image/webp" srcset="assets/img/screens/01-today-400.webp 400w, assets/img/screens/01-today-800.webp 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw">
+          <img src="assets/img/screens/01-today-800.png" srcset="assets/img/screens/01-today-400.png 400w, assets/img/screens/01-today-800.png 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw" width="800" height="1738" alt="Today screen: Your data stays on your device" loading="lazy" decoding="async">
+        </picture></li>
+        <li class="shot"><picture>
+          <source type="image/webp" srcset="assets/img/screens/02-calendar-400.webp 400w, assets/img/screens/02-calendar-800.webp 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw">
+          <img src="assets/img/screens/02-calendar-800.png" srcset="assets/img/screens/02-calendar-400.png 400w, assets/img/screens/02-calendar-800.png 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw" width="800" height="1738" alt="Calendar screen: Your whole cycle at a glance" loading="lazy" decoding="async">
+        </picture></li>
+        <li class="shot"><picture>
+          <source type="image/webp" srcset="assets/img/screens/03-insights-400.webp 400w, assets/img/screens/03-insights-800.webp 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw">
+          <img src="assets/img/screens/03-insights-800.png" srcset="assets/img/screens/03-insights-400.png 400w, assets/img/screens/03-insights-800.png 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw" width="800" height="1738" alt="Insights screen: See patterns in your own cycles" loading="lazy" decoding="async">
+        </picture></li>
+        <li class="shot"><picture>
+          <source type="image/webp" srcset="assets/img/screens/04-logging-400.webp 400w, assets/img/screens/04-logging-800.webp 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw">
+          <img src="assets/img/screens/04-logging-800.png" srcset="assets/img/screens/04-logging-400.png 400w, assets/img/screens/04-logging-800.png 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw" width="800" height="1738" alt="Log screen: Log how you feel in a few taps" loading="lazy" decoding="async">
+        </picture></li>
+        <li class="shot"><picture>
+          <source type="image/webp" srcset="assets/img/screens/05-doctor-summary-400.webp 400w, assets/img/screens/05-doctor-summary-800.webp 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw">
+          <img src="assets/img/screens/05-doctor-summary-800.png" srcset="assets/img/screens/05-doctor-summary-400.png 400w, assets/img/screens/05-doctor-summary-800.png 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw" width="800" height="1738" alt="Doctor visit summary: A clear summary for your doctor" loading="lazy" decoding="async">
+        </picture></li>
+        <li class="shot"><picture>
+          <source type="image/webp" srcset="assets/img/screens/06-themes-400.webp 400w, assets/img/screens/06-themes-800.webp 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw">
+          <img src="assets/img/screens/06-themes-800.png" srcset="assets/img/screens/06-themes-400.png 400w, assets/img/screens/06-themes-800.png 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw" width="800" height="1738" alt="Theme settings: Pick a look that feels like yours" loading="lazy" decoding="async">
+        </picture></li>
+        <li class="shot"><picture>
+          <source type="image/webp" srcset="assets/img/screens/07-lock-400.webp 400w, assets/img/screens/07-lock-800.webp 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw">
+          <img src="assets/img/screens/07-lock-800.png" srcset="assets/img/screens/07-lock-400.png 400w, assets/img/screens/07-lock-800.png 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw" width="800" height="1738" alt="Lock screen: Lock it with your own PIN" loading="lazy" decoding="async">
+        </picture></li>
+        <li class="shot"><picture>
+          <source type="image/webp" srcset="assets/img/screens/08-symptoms-400.webp 400w, assets/img/screens/08-symptoms-800.webp 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw">
+          <img src="assets/img/screens/08-symptoms-800.png" srcset="assets/img/screens/08-symptoms-400.png 400w, assets/img/screens/08-symptoms-800.png 800w" sizes="(min-width: 960px) 270px, (min-width: 420px) 300px, 72vw" width="800" height="1738" alt="Symptoms screen: See what comes with each phase" loading="lazy" decoding="async">
+        </picture></li>
+      </ul>
     </div>
   </section>
 
@@ -179,7 +195,7 @@
   <section class="yours day" id="yours" aria-labelledby="yours-title">
     <div class="yours__inner">
       <h2 id="yours-title">Pick your vibe.</h2>
-      <p class="section-lede">You can change this anytime in Settings. Four palettes, and light or dark with your device. Themes change color only, never layout. This page and the demo follow your pick.</p>
+      <p class="section-lede">You can change this anytime in Settings. Four palettes, and light or dark with your device. Themes change color only, never layout. This page follows your pick.</p>
       <div class="vibes" role="group" aria-label="Theme">
         <button type="button" class="vibe" data-theme="clay" aria-pressed="true"><span class="vibe__face"><span class="vibe__ring mini-ring" data-size="tiny" data-p="0.26" data-band="0.99,0.16"></span><span class="vibe__word">Day 8</span></span><span class="vibe__name">Clay</span></button>
         <button type="button" class="vibe" data-theme="lagoon" aria-pressed="false"><span class="vibe__face"><span class="vibe__ring mini-ring" data-size="tiny" data-p="0.26" data-band="0.99,0.16"></span><span class="vibe__word">Day 8</span></span><span class="vibe__name">Lagoon</span></button>
@@ -457,6 +473,7 @@
         <ol class="check__list">
           <li><b>This page.</b> <span class="counter" id="req-counter" aria-live="polite">Counting what this page loaded…</span></li>
           <li><b>Airplane mode.</b> Turn it on and use Dottie as usual. Everything you track keeps working, because your records never use the network.</li>
+          <li><b>Your iPhone's own report.</b> In Settings, tap Privacy &amp; Security, then App Privacy Report, and turn it on. Use Dottie for a few days. Under App Network Activity, the only domains listed for Dottie should be Apple's. You may see Apple's App Store domains and ocsp2.apple.com. The App Store handles Plus, and ocsp2.apple.com is a certificate check that iOS makes itself. Neither receives anything you log. If you open one of this website's pages from inside Dottie, thedottie.app will also appear, under Website Network Activity. That's just this page loading. It doesn't receive anything you log. <a class="check__more" href="https://support.apple.com/en-us/102188" rel="noopener noreferrer">Apple's guide to App Privacy Report</a></li>
         </ol>
       </div>
 
@@ -618,7 +635,6 @@
   <script src="assets/js/notes.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/ring.js"></script>
-  <script src="assets/js/phone.js"></script>
   <script src="assets/js/site.js"></script>
 </body>
 </html>
